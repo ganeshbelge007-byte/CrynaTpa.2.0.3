@@ -1,0 +1,52 @@
+name: CrynaTPA
+version: 1.0.0
+main: dev.cryna.crynatpa.CrynaTPA
+api-version: '1.21'
+author: Cryna
+description: Customizable teleport requests with countdown and safety checks.
+commands:
+  tpa:
+    description: Request to teleport to a player.
+    usage: /tpa <player> or /tpa reload
+    permission: crynatpa.tpa
+  tpahere:
+    description: Request a player to teleport to you.
+    usage: /tpahere <player>
+    permission: crynatpa.tpahere
+  tpaccept:
+    description: Accept a teleport request.
+    usage: /tpaccept [player]
+    permission: crynatpa.accept
+  tpdeny:
+    description: Deny a teleport request.
+    usage: /tpdeny [player]
+    permission: crynatpa.deny
+  tpacancel:
+    description: Cancel your outgoing teleport request.
+    usage: /tpacancel
+    permission: crynatpa.tpa
+  tpatoggle:
+    description: Toggle incoming teleport requests.
+    usage: /tpatoggle
+    permission: crynatpa.toggle
+  tpalist:
+    description: List pending incoming requests.
+    usage: /tpalist
+    permission: crynatpa.accept
+permissions:
+  crynatpa.use:
+    default: true
+  crynatpa.tpa:
+    default: true
+  crynatpa.tpahere:
+    default: true
+  crynatpa.accept:
+    default: true
+  crynatpa.deny:
+    default: true
+  crynatpa.toggle:
+    default: true
+  crynatpa.admin:
+    default: op
+  crynatpa.bypass.cooldown:
+    default: op

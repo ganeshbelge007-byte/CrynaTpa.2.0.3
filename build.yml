@@ -1,0 +1,36 @@
+name: Build CrynaTPA
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Set up Maven
+        uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: '3.9.9'
+      - name: Build and test
+        run: mvn --batch-mode clean verify
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrynaTPA-JAR
+          path: target/CrynaTPA-*.jar
+          if-no-files-found: error
+          retention-days: 30

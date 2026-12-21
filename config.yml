@@ -1,0 +1,33 @@
+# CrynaTPA configuration
+teleport:
+  delay-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  check-safe-location: true
+  # If true, requests and teleports are blocked across different worlds.
+  same-world-only: false
+  # Worlds in this list cannot be used as a teleport destination.
+  blocked-worlds: []
+  # Require a solid block beneath the destination and two passable blocks above it.
+  safe-location-search-radius: 3
+
+requests:
+  expiration-seconds: 60
+  cooldown-seconds: 30
+  max-pending-per-player: 5
+  allow-self: false
+
+display:
+  actionbar-countdown: true
+  bossbar-countdown: false
+  bossbar-color: BLUE
+  bossbar-style: SOLID
+
+sounds:
+  enabled: true
+  request: ENTITY_EXPERIENCE_ORB_PICKUP
+  accepted: ENTITY_PLAYER_LEVELUP
+  denied: BLOCK_NOTE_BLOCK_BASS
+  teleport: ENTITY_ENDERMAN_TELEPORT
+
+# Permission crynatpa.admin bypasses the cooldown and world restriction checks.
